@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌍 Environmental Studies B1 - Interactive Exercises</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f7f2;
+            color: #1a3a2a;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+        h1 {
+            text-align: center;
+            font-size: 2.2rem;
+            color: #1a6e3e;
+            margin-bottom: 8px;
+        }
+        .subtitle {
+            text-align: center;
+            color: #3d6b4e;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+        .nav-tiles {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
+            margin-bottom: 40px;
+        }
+        .nav-tile {
+            background: white;
+            border-radius: 16px;
+            padding: 20px 12px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            border: 2px solid #d0e0d6;
+            cursor: pointer;
+            transition: 0.25s;
+            text-decoration: none;
+            color: #1a3a2a;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+        .nav-tile:hover {
+            transform: translateY(-4px);
+            border-color: #2a7a4e;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+            background: #f0faf2;
+        }
+        .nav-tile .icon {
+            font-size: 2rem;
+            display: block;
+            margin-bottom: 6px;
+        }
+        .nav-tile .badge {
+            display: inline-block;
+            background: #2a7a4e;
+            color: white;
+            border-radius: 50px;
+            padding: 0 12px;
+            font-size: 0.7rem;
+            line-height: 1.8;
+            margin-top: 6px;
+        }
+        .exercise-section {
+            background: white;
+            border-radius: 24px;
+            padding: 30px 28px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+            border: 1px solid #dde8e0;
+            scroll-margin-top: 20px;
+        }
+        .exercise-section h2 {
+            color: #1a5e3a;
+            border-bottom: 3px solid #d4e8dc;
+            padding-bottom: 12px;
+            margin-bottom: 22px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .exercise-section h2 .num {
+            background: #1a5e3a;
+            color: white;
+            border-radius: 50%;
+            width: 34px;
+            height: 34px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+        }
+        .btn-reset {
+            background: #e8f0ec;
+            border: none;
+            padding: 6px 18px;
+            border-radius: 50px;
+            color: #1a4a2e;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: 0.2s;
+            margin-left: 12px;
+        }
+        .btn-reset:hover {
+            background: #cde0d4;
+        }
+        .match-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        .match-col {
+            background: #f8fbf9;
+            border-radius: 16px;
+            padding: 18px;
+        }
+        .match-col h4 {
+            color: #2b5e3f;
+            margin-bottom: 14px;
+            font-size: 0.95rem;
+        }
+        .match-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 12px;
+            margin-bottom: 8px;
+            background: white;
+            border-radius: 10px;
+            border: 1px solid #dce8e0;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .match-item:hover {
+            background: #e8f5ed;
+        }
+        .match-item.selected {
+            border-color: #1a6e3e;
+            background: #d4f0e0;
+        }
+        .match-item.matched {
+            opacity: 0.5;
+            pointer-events: none;
+            background: #dce8e0;
+        }
+        .match-item .letter {
+            font-weight: 700;
+            color: #1a6e3e;
+            width: 24px;
+        }
+        .match-status {
+            text-align: center;
+            margin-top: 16px;
+            font-weight: 500;
+        }
+        .split-container {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .split-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+            background: #f8fbf9;
+            padding: 12px 16px;
+            border-radius: 14px;
+            border-left: 4px solid #3a8a5e;
+        }
+        .split-part {
+            background: white;
+            padding: 6px 16px;
+            border-radius: 30px;
+            border: 1px solid #b8d0c4;
+            cursor: pointer;
+            transition: 0.15s;
+            font-size: 0.95rem;
+        }
+        .split-part:hover {
+            background: #e0f0e8;
+        }
+        .split-part.selected {
+            border-color: #1a6e3e;
+            background: #c8e8d8;
+            box-shadow: 0 0 0 2px #8fc0a8;
+        }
+        .split-part.matched {
+            opacity: 0.4;
+            pointer-events: none;
+            background: #dce8e0;
+        }
+        .split-feedback {
+            margin-top: 12px;
+            font-weight: 500;
+        }
+        .fill-sentence {
+            background: #f8fbf9;
+            padding: 18px 22px;
+            border-radius: 16px;
+            margin-bottom: 14px;
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+        .fill-sentence .blank {
+            display: inline-block;
+            min-width: 120px;
+            border-bottom: 3px dashed #2a7a4e;
+            margin: 0 6px;
+            padding: 0 6px;
+            color: #1a6e3e;
+            font-weight: 600;
+        }
+        .fill-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 18px 0 12px;
+        }
+        .fill-option {
+            background: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            border: 2px solid #c0d8cc;
+            cursor: pointer;
+            transition: 0.15s;
+            font-weight: 500;
+        }
+        .fill-option:hover {
+            border-color: #2a7a4e;
+            background: #e8f5ed;
+        }
+        .fill-option.used {
+            opacity: 0.3;
+            pointer-events: none;
+            text-decoration: line-through;
+        }
+        .fill-feedback {
+            font-weight: 500;
+            margin-top: 10px;
+        }
+        .dd-container {
+            display: flex;
+            flex-direction: row;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+        .dd-pool {
+            flex: 1;
+            min-width: 240px;
+            background: #f8fbf9;
+            border-radius: 16px;
+            padding: 18px;
+            border: 2px dashed #b0c8b8;
+        }
+        .dd-pool h4 {
+            margin-bottom: 12px;
+            color: #2b5e3f;
+        }
+        .dd-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .dd-item {
+            background: #d9e8df;
+            padding: 8px 16px;
+            border-radius: 30px;
+            border: 1px solid #6b8c7a;
+            cursor: grab;
+            font-size: 0.9rem;
+            transition: 0.15s;
+            user-select: none;
+        }
+        .dd-item:active {
+            cursor: grabbing;
+            opacity: 0.5;
+        }
+        .dd-item.placed {
+            opacity: 0.3;
+            pointer-events: none;
+            text-decoration: line-through;
+            background: #c0d4c8;
+        }
+        .dd-zones {
+            flex: 2;
+            min-width: 280px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 14px;
+        }
+        .dd-zone {
+            background: white;
+            border-radius: 14px;
+            padding: 12px;
+            border: 2px solid #bccfc4;
+            min-height: 120px;
+            transition: 0.2s;
+        }
+        .dd-zone.drag-over {
+            border-color: #1a6e3e;
+            background: #e6f2ea;
+        }
+        .dd-zone-title {
+            font-weight: 600;
+            color: #1f4b31;
+            border-bottom: 2px solid #d0e0d6;
+            padding-bottom: 6px;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+        .dd-zone-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .dd-zone-chip {
+            background: #cde0d4;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            border: 1px solid #5c7f6a;
+        }
+        .dd-zone-chip.fake {
+            background: #f0d0d0;
+            border-color: #b35a5a;
+            color: #6b2e2e;
+            text-decoration: line-through;
+        }
+        .dd-message {
+            margin-top: 12px;
+            font-weight: 500;
+        }
+        .wheel-area {
+            text-align: center;
+        }
+        .wheel-clue {
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: #1a4a2e;
+            background: #e8f5ed;
+            padding: 20px;
+            border-radius: 16px;
+            margin-bottom: 20px;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .wheel-clue .letter-slot {
+            display: inline-block;
+            width: 32px;
+            height: 42px;
+            border-bottom: 3px solid #1a6e3e;
+            margin: 0 2px;
+            font-size: 1.6rem;
+            font-weight: 700;
+            text-align: center;
+            line-height: 1.4;
+            color: #1a6e3e;
+            background: white;
+            border-radius: 4px 4px 0 0;
+        }
+        .wheel-clue .letter-slot.revealed {
+            border-bottom-color: #1a6e3e;
+            background: #e0f0e8;
+        }
+        .wheel-clue .letter-slot.space {
+            border-bottom: none;
+            width: 20px;
+        }
+        .wheel-keyboard {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin: 16px 0;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .wheel-key {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            border: 2px solid #8ab09a;
+            background: white;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.1s;
+            text-transform: uppercase;
+        }
+        .wheel-key:hover {
+            background: #d4e8dc;
+            transform: scale(1.05);
+        }
+        .wheel-key:disabled {
+            opacity: 0.3;
+            pointer-events: none;
+            background: #e8ecea;
+        }
+        .wheel-key.wrong {
+            background: #f0d0d0;
+            border-color: #b35a5a;
+        }
+        .wheel-key.correct-key {
+            background: #b8e0cc;
+            border-color: #1a6e3e;
+        }
+        .wheel-controls {
+            margin-top: 16px;
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .wheel-controls button {
+            padding: 8px 24px;
+            border-radius: 50px;
+            border: none;
+            background: #1a6e3e;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .wheel-controls button:hover {
+            background: #0f4a2e;
+            transform: scale(1.02);
+        }
+        .wheel-controls button.secondary {
+            background: #b0c8b8;
+            color: #1a3a2a;
+        }
+        .wheel-controls button.secondary:hover {
+            background: #9ab8a8;
+        }
+        .wheel-status {
+            margin-top: 12px;
+            font-weight: 500;
+            min-height: 30px;
+        }
+        .wheel-progress {
+            font-size: 0.9rem;
+            color: #3d6b4e;
+            margin-bottom: 8px;
+        }
+        @media (max-width: 700px) {
+            .match-grid {
+                grid-template-columns: 1fr;
+            }
+            .dd-zones {
+                grid-template-columns: 1fr;
+            }
+            .exercise-section {
+                padding: 20px 16px;
+            }
+            .nav-tiles {
+                grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            }
+            .wheel-clue .letter-slot {
+                width: 26px;
+                height: 36px;
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>🌍 Environmental Studies B1</h1>
+    <p class="subtitle">Interactive exercises – click a tile to jump to the exercise</p>
+
+    <div class="nav-tiles">
+        <a href="#ex1" class="nav-tile">
+            <span class="icon">🔤</span> Match Words
+            <span class="badge">1</span>
+        </a>
+        <a href="#ex2" class="nav-tile">
+            <span class="icon">🧩</span> Split Sentences
+            <span class="badge">2</span>
+        </a>
+        <a href="#ex3" class="nav-tile">
+            <span class="icon">✏️</span> Fill in the Blank
+            <span class="badge">3</span>
+        </a>
+        <a href="#ex4" class="nav-tile">
+            <span class="icon">🔄</span> Drag & Drop
+            <span class="badge">4</span>
+        </a>
+        <a href="#ex5" class="nav-tile">
+            <span class="icon">🎡</span> Wheel of Fortune
+            <span class="badge">5</span>
+        </a>
+    </div>
+
+    <!-- EXERCISE 1 -->
+    <section class="exercise-section" id="ex1">
+        <h2><span class="num">1</span> Match the English word with the Russian translation</h2>
+        <div class="match-grid">
+            <div class="match-col">
+                <h4>🇬🇧 English</h4>
+                <div id="matchLeft"></div>
+            </div>
+            <div class="match-col">
+                <h4>🇷🇺 Russian</h4>
+                <div id="matchRight"></div>
+            </div>
+        </div>
+        <div class="match-status" id="matchStatus">Click an English word, then its Russian translation.</div>
+        <button class="btn-reset" onclick="resetMatch()">⟳ Reset</button>
+    </section>
+
+    <!-- EXERCISE 2 -->
+    <section class="exercise-section" id="ex2">
+        <h2><span class="num">2</span> Connect the two halves to make a correct sentence</h2>
+        <div class="split-container" id="splitContainer"></div>
+        <div class="split-feedback" id="splitFeedback">Click a left part, then a right part to match.</div>
+        <button class="btn-reset" onclick="resetSplit()">⟳ Reset</button>
+    </section>
+
+    <!-- EXERCISE 3 -->
+    <section class="exercise-section" id="ex3">
+        <h2><span class="num">3</span> Choose the correct word to complete the sentence</h2>
+        <div id="fillArea"></div>
+        <button class="btn-reset" onclick="resetFill()">⟳ Reset</button>
+    </section>
+
+    <!-- EXERCISE 4 -->
+    <section class="exercise-section" id="ex4">
+        <h2><span class="num">4</span> Drag the phrase to the correct verb</h2>
+        <div class="dd-container" id="ddContainer"></div>
+        <div class="dd-message" id="ddMessage"></div>
+        <button class="btn-reset" onclick="resetDD()">⟳ Reset</button>
+    </section>
+
+    <!-- EXERCISE 5 -->
+    <section class="exercise-section" id="ex5">
+        <h2><span class="num">5</span> 🎡 Wheel of Fortune – guess the English word</h2>
+        <div class="wheel-area">
+            <div class="wheel-progress" id="wheelProgress">Word 1 of 12</div>
+            <div class="wheel-clue" id="wheelClue"></div>
+            <div class="wheel-keyboard" id="wheelKeyboard"></div>
+            <div class="wheel-controls">
+                <button onclick="wheelGuess()">🔍 Guess Letter</button>
+                <button class="secondary" onclick="wheelSkip()">⏭ Skip Word</button>
+                <button class="secondary" onclick="wheelReset()">⟳ Restart Game</button>
+            </div>
+            <div class="wheel-status" id="wheelStatus">Click a letter to guess!</div>
+        </div>
+    </section>
+
+</div>
+
+<script>
+    // ===== DATA =====
+    const vocabData = [
+        { en: 'power plant', ru: 'электростанция' },
+        { en: 'life cycle', ru: 'жизненный цикл' },
+        { en: 'to deposit', ru: 'откладывать' },
+        { en: 'interrelated', ru: 'взаимосвязанный' },
+        { en: 'classify', ru: 'классифицировать' },
+        { en: 'marine life', ru: 'морская жизнь' },
+        { en: 'reservoir', ru: 'водохранилище' },
+        { en: 'aquifer', ru: 'водоносный слой' },
+        { en: 'climate zones', ru: 'климатические зоны' },
+        { en: 'water treatment', ru: 'очистка воды' },
+        { en: 'evaporation', ru: 'испарение' },
+        { en: 'precipitation', ru: 'осадки' }
+    ];
+
+    // ===== HELPER =====
+    function shuffleArr(a) {
+        for (let i = a.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+    }
+
+    // =============================================================
+    // EXERCISE 1: Match
+    // =============================================================
+    let matchState = { left: [], right: [], selectedLeft: null };
+
+    function initMatch() {
+        const left = vocabData.map((d, i) => ({ id: i, text: d.en, matched: false }));
+        const right = shuffleArr(vocabData.map((d, i) => ({ id: i, text: d.ru, matched: false })));
+        matchState = { left, right, selectedLeft: null };
+        renderMatch();
+    }
+
+    function renderMatch() {
+        const leftEl = document.getElementById('matchLeft');
+        const rightEl = document.getElementById('matchRight');
+        leftEl.innerHTML = matchState.left.map(item =>
+            `<div class="match-item ${item.matched ? 'matched' : ''} ${matchState.selectedLeft === item.id ? 'selected' : ''}" 
+                  data-id="${item.id}" data-side="left" onclick="clickMatch('left', ${item.id})">
+                <span class="letter">${String.fromCharCode(65 + item.id)}</span> ${item.text}
+             </div>`
+        ).join('');
+        rightEl.innerHTML = matchState.right.map(item =>
+            `<div class="match-item ${item.matched ? 'matched' : ''}" data-id="${item.id}" data-side="right" onclick="clickMatch('right', ${item.id})">
+                ${item.text}
+             </div>`
+        ).join('');
+        const matchedCount = matchState.left.filter(i => i.matched).length;
+        document.getElementById('matchStatus').textContent = matchedCount === vocabData.length ?
+            '🎉 Perfect! All matched!' : `Matched ${matchedCount}/${vocabData.length}`;
+    }
+
+    function clickMatch(side, id) {
+        if (side === 'left') {
+            const item = matchState.left.find(i => i.id === id);
+            if (item.matched) return;
+            matchState.selectedLeft = matchState.selectedLeft === id ? null : id;
+            renderMatch();
+        } else if (side === 'right') {
+            const rightItem = matchState.right.find(i => i.id === id);
+            if (rightItem.matched) return;
+            if (matchState.selectedLeft === null) {
+                document.getElementById('matchStatus').textContent = '⚠️ First click an English word!';
+                return;
+            }
+            const leftItem = matchState.left.find(i => i.id === matchState.selectedLeft);
+            if (leftItem.matched) { matchState.selectedLeft = null; renderMatch(); return; }
+            if (leftItem.text === vocabData[rightItem.id].en) {
+                leftItem.matched = true;
+                rightItem.matched = true;
+                matchState.selectedLeft = null;
+                document.getElementById('matchStatus').textContent = '✅ Correct!';
+            } else {
+                document.getElementById('matchStatus').textContent = '❌ Wrong, try again!';
+                matchState.selectedLeft = null;
+            }
+            renderMatch();
+        }
+    }
+
+    function resetMatch() { initMatch(); }
+
+    // =============================================================
+    // EXERCISE 2: Split Sentences
+    // =============================================================
+    const splitData = [
+        { left: 'A power plant generates electricity', right: 'by burning fossil fuels or using renewable energy.' },
+        { left: 'The life cycle of a product includes', right: 'production, use, and disposal.' },
+        { left: 'Sediments deposit at the bottom', right: 'of rivers and lakes over time.' },
+        { left: 'All living things are interrelated', right: 'in the ecosystem.' },
+        { left: 'Scientists classify animals and plants', right: 'according to their characteristics.' },
+        { left: 'Marine life is affected by pollution', right: 'and changes in water temperature.' },
+        { left: 'The reservoir stores water', right: 'for drinking and agriculture.' },
+    ];
+
+    let splitState = { lefts: [], rights: [], selectedLeft: null };
+
+    function initSplit() {
+        const lefts = shuffleArr(splitData.map((d, i) => ({ id: i, text: d.left, matched: false })));
+        const rights = shuffleArr(splitData.map((d, i) => ({ id: i, text: d.right, matched: false })));
+        splitState = { lefts, rights, selectedLeft: null };
+        renderSplit();
+    }
+
+    function renderSplit() {
+        const container = document.getElementById('splitContainer');
+        const leftEls = splitState.lefts.map((item, idx) =>
+            `<span class="split-part ${item.matched ? 'matched' : ''} ${splitState.selectedLeft === item.id ? 'selected' : ''}" 
+                   data-id="${item.id}" data-side="left" onclick="clickSplit('left', ${item.id})">
+                ${String.fromCharCode(65 + idx)}. ${item.text}
+             </span>`
+        ).join(' | ');
+        const rightEls = splitState.rights.map((item, idx) =>
+            `<span class="split-part ${item.matched ? 'matched' : ''}" data-id="${item.id}" data-side="right" onclick="clickSplit('right', ${item.id})">
+                ${String.fromCharCode(97 + idx)}. ${item.text}
+             </span>`
+        ).join(' | ');
+        container.innerHTML = `
+            <div class="split-row"><span style="font-weight:600;margin-right:10px;">Left halves:</span> ${leftEls}</div>
+            <div class="split-row"><span style="font-weight:600;margin-right:10px;">Right halves:</span> ${rightEls}</div>
+        `;
+        const matchedCount = splitState.lefts.filter(i => i.matched).length;
+        document.getElementById('splitFeedback').textContent = matchedCount === splitData.length ?
+            '🎉 All sentences complete!' : `Matched ${matchedCount}/${splitData.length}`;
+    }
+
+    function clickSplit(side, id) {
+        if (side === 'left') {
+            const item = splitState.lefts.find(i => i.id === id);
+            if (item.matched) return;
+            splitState.selectedLeft = splitState.selectedLeft === id ? null : id;
+            renderSplit();
+        } else if (side === 'right') {
+            const rightItem = splitState.rights.find(i => i.id === id);
+            if (rightItem.matched) return;
+            if (splitState.selectedLeft === null) {
+                document.getElementById('splitFeedback').textContent = '⚠️ First click a left half!';
+                return;
+            }
+            const leftItem = splitState.lefts.find(i => i.id === splitState.selectedLeft);
+            if (leftItem.matched) { splitState.selectedLeft = null; renderSplit(); return; }
+            if (leftItem.id === rightItem.id) {
+                leftItem.matched = true;
+                rightItem.matched = true;
+                splitState.selectedLeft = null;
+                document.getElementById('splitFeedback').textContent = '✅ Correct!';
+            } else {
+                document.getElementById('splitFeedback').textContent = '❌ Wrong match!';
+                splitState.selectedLeft = null;
+            }
+            renderSplit();
+        }
+    }
+
+    function resetSplit() { initSplit(); }
+
+    // =============================================================
+    // EXERCISE 3: Fill in the Blank
+    // =============================================================
+    const fillData = [
+        { sentence: 'A _______ is a facility that generates electricity from fossil fuels or renewable sources.', answer: 'power plant', options: ['power plant', 'reservoir', 'aquifer'] },
+        { sentence: 'The _______ of a plastic bottle includes production, use, and recycling.', answer: 'life cycle', options: ['life cycle', 'climate zones', 'water treatment'] },
+        { sentence: 'Sediments _______ at the bottom of rivers and lakes over time.', answer: 'to deposit', options: ['to deposit', 'classify', 'evaporation'] },
+        { sentence: 'All living organisms are _______ in the ecosystem.', answer: 'interrelated', options: ['interrelated', 'marine life', 'precipitation'] },
+        { sentence: 'Biologists _______ animals and plants according to their characteristics.', answer: 'classify', options: ['classify', 'to deposit', 'evaporation'] },
+        { sentence: 'Pollution threatens _______ in oceans and seas.', answer: 'marine life', options: ['marine life', 'aquifer', 'climate zones'] },
+        { sentence: 'A _______ is an artificial lake that stores water for human use.', answer: 'reservoir', options: ['reservoir', 'aquifer', 'power plant'] },
+        { sentence: 'An _______ is an underground layer of water-bearing rock.', answer: 'aquifer', options: ['aquifer', 'reservoir', 'water treatment'] },
+        { sentence: 'The Earth has different _______ such as tropical, temperate, and polar.', answer: 'climate zones', options: ['climate zones', 'life cycle', 'marine life'] },
+        { sentence: '_______ is the process of removing contaminants from water.', answer: 'water treatment', options: ['water treatment', 'evaporation', 'precipitation'] },
+        { sentence: '_______ is the process of water turning into vapor.', answer: 'evaporation', options: ['evaporation', 'precipitation', 'water treatment'] },
+        { sentence: '_______ includes rain, snow, and hail that falls to the ground.', answer: 'precipitation', options: ['precipitation', 'evaporation', 'to deposit'] },
+    ];
+
+    let fillState = { current: 0, used: [] };
+
+    function initFill() {
+        fillState = { current: 0, used: [] };
+        renderFill();
+    }
+
+    function renderFill() {
+        const area = document.getElementById('fillArea');
+        if (fillState.current >= fillData.length) {
+            area.innerHTML = `<div style="text-align:center;padding:30px;font-size:1.3rem;">🎉 You completed all sentences!</div>`;
+            return;
+        }
+        const item = fillData[fillState.current];
+        const parts = item.sentence.split('_______');
+        const isDone = fillState.used.includes(fillState.current);
+        area.innerHTML = `
+            <div class="fill-sentence">
+                ${parts[0]} <span class="blank">${isDone ? item.answer : '______'}</span> ${parts[1] || ''}
+            </div>
+            <div class="fill-options">
+                ${item.options.map(opt => 
+                    `<span class="fill-option ${isDone ? 'used' : ''}" onclick="${isDone ? '' : `clickFill('${opt}')`}">${opt}</span>`
+                ).join('')}
+            </div>
+            <div class="fill-feedback" id="fillFeedback">${isDone ? '✅ Correct!' : 'Choose the correct word.'}</div>
+            ${isDone ? `<button class="btn-reset" onclick="nextFill()">Next →</button>` : ''}
+        `;
+    }
+
+    function clickFill(opt) {
+        const item = fillData[fillState.current];
+        if (fillState.used.includes(fillState.current)) return;
+        const fb = document.getElementById('fillFeedback');
+        if (opt === item.answer) {
+            fillState.used.push(fillState.current);
+            fb.textContent = '✅ Correct! Click "Next" to continue.';
+            fb.style.color = '#1a6e3e';
+            renderFill();
+        } else {
+            fb.textContent = '❌ Wrong, try another word.';
+            fb.style.color = '#a53a3a';
+        }
+    }
+
+    function nextFill() {
+        fillState.current++;
+        renderFill();
+    }
+
+    function resetFill() { initFill(); }
+
+    // =============================================================
+    // EXERCISE 4: Drag & Drop
+    // =============================================================
+    const ddData = {
+        'to map': ['the geology', 'a surface', 'the geography', 'climate zones', 'the customer\'s journey (fake)'],
+        'to analyze': ['water samples', 'soil samples', 'the evidence', 'water treatment', 'a poem (fake)'],
+        'to manage': ['waste', 'an area', 'a recycling programme', 'a reservoir', 'a team (fake)'],
+        'to record': ['the species', 'the data', 'the movement', 'marine life', 'a video (fake)'],
+        'to classify': ['animals', 'plants', 'minerals', 'organisms', 'a document (fake)'],
+        'to trace': ['the effects', 'the history', 'the life cycle', 'the source', 'a phone call (fake)'],
+    };
+    const ddFake = new Set(['the customer\'s journey (fake)', 'a poem (fake)', 'a team (fake)', 'a video (fake)', 'a document (fake)', 'a phone call (fake)']);
+
+    let ddItems = [];
+
+    function initDD() {
+        const flat = [];
+        for (const [verb, phrases] of Object.entries(ddData)) {
+            phrases.forEach(p => flat.push({ id: crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36), verb, phrase: p, placed: false }));
+        }
+        ddItems = shuffleArr(flat);
+        renderDD();
+    }
+
+    function renderDD() {
+        const container = document.getElementById('ddContainer');
+        const available = ddItems.filter(i => !i.placed);
+        container.innerHTML = `
+            <div class="dd-pool">
+                <h4>📋 Phrases (drag me)</h4>
+                <div class="dd-items" id="ddPoolItems">
+                    ${available.map(item => `
+                        <span class="dd-item" draggable="true" data-id="${item.id}">
+                            ${item.phrase}
+                        </span>
+                    `).join('')}
+                </div>
+            </div>
+            <div class="dd-zones" id="ddZones">
+                ${Object.keys(ddData).map(verb => {
+                    const placedHere = ddItems.filter(i => i.verb === verb && i.placed);
+                    return `
+                        <div class="dd-zone" data-verb="${verb}">
+                            <div class="dd-zone-title">${verb}</div>
+                            <div class="dd-zone-items">
+                                ${placedHere.map(i => `<span class="dd-zone-chip ${ddFake.has(i.phrase) ? 'fake' : ''}">${i.phrase}</span>`).join('')}
+                            </div>
+                        </div>
+                    `;
+                }).join('')}
+            </div>
+        `;
+        const total = ddItems.length;
+        const placed = ddItems.filter(i => i.placed).length;
+        document.getElementById('ddMessage').textContent = placed === total ? '🎉 All phrases placed!' : `Placed ${placed}/${total}`;
+        
+        document.querySelectorAll('.dd-item').forEach(el => {
+            el.addEventListener('dragstart', ddDragStart);
+            el.addEventListener('dragend', ddDragEnd);
+        });
+        document.querySelectorAll('.dd-zone').forEach(el => {
+            el.addEventListener('dragover', ddDragOver);
+            el.addEventListener('dragenter', ddDragEnter);
+            el.addEventListener('dragleave', ddDragLeave);
+            el.addEventListener('drop', ddDrop);
+        });
+    }
+
+    let ddDraggedId = null
